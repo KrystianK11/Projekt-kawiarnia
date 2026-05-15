@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Dostawa - Kawiarnia</title>
+    <link rel="stylesheet" href="styl.css">
+</head>
+<body class="tlo-podstrony">
+
+    <div class="mala-strona">
+        <h2>DANE DO DOSTAWY 🛵</h2>
+        <p>Wypełnij formularz, abyśmy wiedzieli gdzie wysłać kawę.</p>
+        
+        <form action="transakcja.php" method="POST">
+            <input type="text" name="imie" class="pole-podstrony" placeholder="Imię i nazwisko" required>
+            <input type="text" name="ulica" class="pole-podstrony" placeholder="Ulica i numer domu" required>
+            <input type="text" name="telefon" class="pole-podstrony" placeholder="Numer telefonu" required>
+            <div class="menu-lista">
+                <h3>Zamówienie</h3>
+                <div class="produkt-wiersz">
+                    <span class="produkt-nazwa">☕ Espresso (10 zł)</span>
+                    <span class="produkt-ilosc">
+                        <input type="number" name="ilosc_espresso" value="0" min="0"> szt.
+                    </span>
+                </div>
+                <div class="produkt-wiersz">
+                    <span class="produkt-nazwa">🥛 Cappuccino (14 zł)</span>
+                    <span class="produkt-ilosc">
+                        <input type="number" name="ilosc_cappuccino" value="0" min="0"> szt.
+                    </span>
+                </div>
+                <div class="produkt-wiersz">
+                    <span class="produkt-nazwa">🍪 Ciastko (12 zł)</span>
+                    <span class="produkt-ilosc">
+                        <input type="number" name="ilosc_ciastko" value="0" min="0"> szt.
+                    </span>
+                </div>
+            </div>
+            <button type="submit" class="przycisk-podstrony">PRZEJDŹ DO PŁATNOŚCI</button>
+        </form>
+        <a href="kawiarnia.html" class="wroc-link">Powrót do strony głównej</a>
+    </div>
+
+</body>
+</html>

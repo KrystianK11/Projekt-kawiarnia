@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Zamówienie - Kawiarnia</title>
+    <link rel="stylesheet" href="styl.css">
+</head>
+<body class="tlo-podstrony">
+
+    <div class="mala-strona">
+        <h2>ZAMÓWIENIE NA MIEJSCU 🍽️</h2>
+        <p>Wypełnij formularz abyśmy wiedzieli, o której będziesz i co przygotować.</p>
+        
+        <form action="transakcja.php" method="POST">
+            <input type="text" name="imie" class="pole-podstrony" placeholder="Imię i nazwisko (na kogo rezerwacja?)" required>
+            <input type="number" name="osoby" class="pole-podstrony" placeholder="Liczba osób" required min="1">
+            <input type="datetime-local" name="data" class="pole-podstrony" required>
+            
+            <div class="menu-lista">
+                <h3>Zamówienie</h3>
+                
+                <div class="produkt-wiersz">
+                    <span class="produkt-nazwa">☕ Espresso (10 zł)</span>
+                    <span class="produkt-ilosc">
+                        <input type="number" name="ilosc_espresso" value="0" min="0"> szt.
+                    </span>
+                </div>
+                
+                <div class="produkt-wiersz">
+                    <span class="produkt-nazwa">🥛 Cappuccino (14 zł)</span>
+                    <span class="produkt-ilosc">
+                        <input type="number" name="ilosc_cappuccino" value="0" min="0"> szt.
+                    </span>
+                </div>
+                
+                <div class="produkt-wiersz">
+                    <span class="produkt-nazwa">🍪 Ciastko (12 zł)</span>
+                    <span class="produkt-ilosc">
+                        <input type="number" name="ilosc_ciastko" value="0" min="0"> szt.
+                    </span>
+                </div>
+            </div>
+
+            <button type="submit" class="przycisk-podstrony">ZAREZERWUJ STOLIK</button>
+        </form>
+
+        <a href="kawiarnia.html" class="wroc-link">Powrót do strony głównej</a>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Kawiarnia</title>
+    <link rel="stylesheet" href="styl.css">
+</head>
+<body>
+    <header>
+        <div class="hero-image">
+            <img src="baner.png" alt="baner kawiarni">
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#o-firmie">O Firmie</a></li>
+                <li><a href="#cennik">Cennik</a></li>
+                <li><a href="#kontakt">Kontakt</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <main>
+        <section id="o-firmie">
+            <div class="o-firmie-kontener">
+                <div class="lewe-zdjecie">
+                    <img src="lewe.png" alt="zdjecie kawiarni">
+                </div>
+                <div class="prawy-tekst">
+                    <h2>O FIRMIE</h2>
+                    <p>Jesteśmy rzemieślniczą kawiarnią w sercu miasta. Naszą pasją jest dostarczanie najwyższej jakości kawy z ziaren wypalanych w lokalnej palarni. Oferujemy miejsce, w którym na chwilę zwolnisz i odpoczniesz od zgiełku.</p>
+                    <button class="zwykly-przycisk" onclick="window.open('https://instagram.com/zzsp_zgierz/')">Nasz Instagram</button>
+                </div>
+            </div>
+            
+            <div class="karuzela">
+                <div class="strzalka"><</div>
+                <div class="maly-obrazek">
+                    <img src="1.png" alt="kawa 1">
+                </div>
+                <div class="maly-obrazek">
+                    <img src="2.png" alt="kawa 2">
+                </div>
+                <div class="maly-obrazek">
+                    <img src="3.png" alt="kawa 3">
+                </div>
+                <div class="strzalka">></div>
+            </div>
+        </section>
+        
+        <section id="cennik">
+            <h2>SPOSÓB REALIZACJI</h2>
+            <div class="karty-kontener">
+                
+                <div class="karta">
+                    <h3>DOSTAWA</h3>
+                    <p>Kurier prosto pod drzwi</p>
+                    <div class="ikona">🛵</div>
+                    <button class="zwykly-przycisk" onclick="window.location.href='dostawa.html'">WYBIERZ</button>
+                </div>
+                
+                <div class="karta">
+                    <h3>ODBIÓR</h3>
+                    <p>Odbiór osobiście</p>
+                    <div class="ikona">🛍️</div>
+                    <button class="zwykly-przycisk" onclick="window.location.href='odbior.html'">WYBIERZ</button>
+                </div>
+                
+                <div class="karta">
+                    <h3>ZAMÓWIENIE</h3>
+                    <p>Na miejscu w lokalu</p>
+                    <div class="ikona">🍽️</div>
+                    <button class="zwykly-przycisk" onclick="window.location.href='zamowienie.html'">WYBIERZ</button>
+                </div>
+
+            </div>
+        </section>
+        
+        <section id="kontakt">
+            <h2>KONTAKT</h2>
+            <div class="kontakt-kontener">
+                <div class="adres">
+                    <h3>ADRES</h3>
+                    <p>ul. Kawiarniana 1</p>
+                    <p>00-001 Warszawa</p>
+                    <p>telefon: 123 456 789</p>
+                    <p>mail: kontakt@kawiarnia.pl</p>
+                </div>
+                
+                <form class="formularz" action="kontakt.php" method="POST">
+                    <div class="pola-imie-email">
+                        <input type="text" name="imie" placeholder="Imię i nazwisko" required>
+                        <input type="text" name="email" placeholder="Adres mailowy" required>
+                    </div>
+                    <select name="temat">
+                        <option value="">Wybierz temat...</option>
+                        <option value="rezerwacja">Rezerwacja</option>
+                        <option value="pytanie">Pytanie</option>
+                    </select>
+                    <textarea name="wiadomosc" placeholder="Treść wiadomości" rows="5" required></textarea>
+                    <button type="submit" class="zwykly-przycisk" style="width: 100%;">Wyślij</button>
+                </form>
+            </div>
+        </section>
+    </main>
+    
+    <footer>
+        Strona wykonana przez: Krystian Klepadło
+    </footer>
+
+    <script>
+        const karty = document.querySelectorAll('.karta');
+        const strzalki = document.querySelectorAll('.strzalka');
+        const obrazki = document.querySelectorAll('.maly-obrazek img');
+        const zdjecia = [
+                    "1.png",
+                    "2.png",
+                    "3.png",
+                    "baner.png",
+                    "lewe.png"
+        ];
+        function zaznaczKarte(ktoraKartaKliknieta) {
+            for (let i = 0; i < karty.length; i++) {
+                karty[i].classList.remove('karta-wybrana');
+                karty[i].querySelector('button').className = 'zwykly-przycisk';
+            }
+            karty[ktoraKartaKliknieta].classList.add('karta-wybrana');
+            karty[ktoraKartaKliknieta].querySelector('button').className = 'niebieski-przycisk';
+        }
+
+        let numer = 0;
+
+        function odswiez() {
+            obrazki[0].src = zdjecia[(numer) % zdjecia.length];
+            obrazki[1].src = zdjecia[(numer + 1) % zdjecia.length];
+            obrazki[2].src = zdjecia[(numer + 2) % zdjecia.length];
+        }
+
+        strzalki[0].addEventListener('click', function() {
+            numer--;
+            if (numer < 0) {
+                numer = zdjecia.length - 1;
+            }
+            odswiez();
+        });
+
+        strzalki[1].addEventListener('click', function() {
+            numer++;
+            odswiez();
+        });
+    </script>
+</body>
+</html>
